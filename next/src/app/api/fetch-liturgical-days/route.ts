@@ -66,7 +66,7 @@ async function getDates() {
 		const key = `${row.year}-${String(row.month).padStart(2, '0')}-${String(row.day).padStart(2, '0')}`;
 		map.set(key, row.itemId);
 	}
-	const dates = [...map.keys()].sort();
+	const dates = Array.from(map.keys()).sort();
 
 	datesCache = { map, dates, fetched: Date.now() };
 	return datesCache;
