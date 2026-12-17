@@ -30,11 +30,11 @@ export default async function RootLayout({
 					}}
 				/>
 			</head>
-			<body className="pattern-clouds-red-200/10 font-lora text-ink">
+			<body className="pattern-clouds-red-200/10 font-lora text-ink flex min-h-screen flex-col">
 				<SkipToContent />
 				<Announcement />
 				<Header />
-				<main id="main-content" tabIndex={-1}>
+				<main id="main-content" tabIndex={-1} className="flex-1">
 					{children}
 				</main>
 				<Footer />
