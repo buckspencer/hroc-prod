@@ -21,7 +21,7 @@ export default async function Header() {
 			>
 				<div className="pl-8 [grid-area:logo]">
 					<Link className="h4 md:h3" href="/">
-						<Img image={logo.image['default']} imageWidth={600} style={{width: "150px"}}></Img>
+						<Img image={logo.image['default']} imageWidth={600} alt={logo.name || title} style={{width: "150px"}}></Img>
 					</Link>
 				</div>
 

@@ -19,6 +19,7 @@ export default async function Footer() {
 							<Img
 								image={logo.image['default']}
 								imageWidth={600}
+								alt={logo.name || title}
 								className="mx-auto"
 								style={{ width: '150px' }}
 							/>

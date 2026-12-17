@@ -109,6 +109,26 @@ export default function ContactForm() {
               <a href="tel:+15206222265">(520)-622-2265</a>
             </div>
           </div>
+
+          <div className="mt-6 max-w-sm">
+            <iframe
+              title="Map to Holy Resurrection Orthodox Church"
+              src="https://maps.google.com/maps?q=5910%20E%205th%20St%2C%20Tucson%2C%20AZ%2085711&t=&z=15&ie=UTF8&iwloc=&output=embed"
+              width="100%"
+              height="260"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              style={{ border: 0, borderRadius: '0.375rem' }}
+            />
+            <a
+              href="https://maps.app.goo.gl/kyDN1bQ4g8ZmRmp3A"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block mt-2 text-sm underline"
+            >
+              Get directions
+            </a>
+          </div>
         </div>
         <div>
           <form onSubmit={handleSubmit(onSubmit)} className="my-10">
