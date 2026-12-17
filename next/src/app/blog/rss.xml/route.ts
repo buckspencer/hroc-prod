@@ -38,7 +38,7 @@ export async function GET() {
 		link: url,
 		id: url,
 		copyright: site.copyright,
-		favicon: BASE_URL + 'favicon.ico',
+		favicon: BASE_URL + '/favicon.ico',
 		language: 'en',
 		generator: 'https://github.com/nuotsu/sanitypress',
 	})

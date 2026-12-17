@@ -90,13 +90,13 @@ export default function DailyPassage() {
             <BibleSearch onSearchSubmit={handleSearchSubmit} />
           )}
 
-          <p 
+          <h1 
             onClick={toggleLiturgicalReadings} 
             className="my-8 text-2xl leading-8 text-slate-700 cursor-pointer"
           >
             - Liturgical Reading -
             <sub className="block text-base text-gray-500 mt-1">{prettyDate}</sub>
-          </p>
+          </h1>
 
           <div className="flex items-center justify-center gap-4 sm:gap-8 mb-8">
             <button

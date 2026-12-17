@@ -9,6 +9,12 @@ import '@/styles/app.css'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
+	title: {
+		default: 'Holy Resurrection Orthodox Church',
+		template: '%s — Holy Resurrection Orthodox Church',
+	},
+	description:
+		'Daily readings, service times, parish news and how to visit Holy Resurrection Orthodox Church in Tucson, Arizona.',
 	icons: {
 		icon: `https://fav.farm/⛪`,
 	},

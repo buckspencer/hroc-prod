@@ -1,4 +1,4 @@
-export const BASE_URL = 'https://www.holyresurrectiontucson.org/'
+export const BASE_URL = 'https://holyresurrectiontucson.com'
 
 export default function (
 	page: Sanity.PageBase,
