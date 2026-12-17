@@ -4,7 +4,7 @@ import he from 'he';
 const BASE = 'https://www.antiochian.org';
 const CLIENT_ID = process.env.ANTIOCHIAN_CLIENT_ID || 'antiochian_api';
 const CLIENT_SECRET =
-	process.env.ANTIOCHIAN_CLIENT_SECRET || 'TAxhx@9tH(l^MgQ9FWE8}T@NWUT9U';
+	process.env.ANTIOCHIAN_CLIENT_SECRET || 'TAxhx@9tH(l^MgQ9FWE8}T@NWUT9U)';
 
 const headers = new Headers();
 headers.set('Access-Control-Allow-Origin', '*');
