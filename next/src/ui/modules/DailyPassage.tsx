@@ -3,6 +3,7 @@ import React, { useState, useEffect } from 'react';
 import BibleSearch from './BibleSearch'; 
 import Synaxarion from './Synaxarion';
 import LiturgicalReadings from './LiturgicalReadings';
+import PageBanner from '@/ui/PageBanner';
 
 
 // Define the structure of a search result
@@ -75,6 +76,7 @@ export default function DailyPassage() {
 
   return (
     <>
+      <PageBanner title="Daily Reading" subtitle="Readings and saints for the day." />
       <div className="section mx-auto max-w-7xl w-full flex flex-col px-4 sm:px-6 lg:px-8">
         <div className="text-center">
           {/* Clickable <p> tag to toggle BibleSearch */}
@@ -90,13 +92,13 @@ export default function DailyPassage() {
             <BibleSearch onSearchSubmit={handleSearchSubmit} />
           )}
 
-          <h1 
+          <h2 
             onClick={toggleLiturgicalReadings} 
             className="my-8 text-2xl leading-8 text-slate-700 cursor-pointer"
           >
             - Liturgical Reading -
             <sub className="block text-base text-gray-500 mt-1">{prettyDate}</sub>
-          </h1>
+          </h2>
 
           <div className="flex items-center justify-center gap-4 sm:gap-8 mb-8">
             <button

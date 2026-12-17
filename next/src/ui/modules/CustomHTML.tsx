@@ -1,6 +1,5 @@
 'use client'
 import { setup, tw } from 'twind'
-import { css } from 'twind/css'
 import { useEffect } from 'react'
 
 // Ensure Twind is set up
@@ -8,7 +7,13 @@ setup({
 	/* your twind config here, if needed */
 })
 
-export default function CustomHTML({ html }: { html: string }) {
+export default function CustomHTML({
+	html,
+}: {
+	html: string | { code?: string } | undefined
+}) {
+	const code = typeof html === 'string' ? html : html?.code || ''
+
 	useEffect(() => {
 		// Process the styles when the component mounts
 		document.querySelectorAll('[data-tw]').forEach((element) => {
@@ -17,13 +22,13 @@ export default function CustomHTML({ html }: { html: string }) {
 				element.className = tw(classes)
 			}
 		})
-	}, [html])
+	}, [code])
 
 	return (
 		<div className={tw`overflow-x-hidden`}>
-			<div 
+			<div
 				className={tw`img:max-w-full img:h-auto long-text:whitespace-normal long-text:word-break[break-word]`}
-				dangerouslySetInnerHTML={{ __html: html }} 
+				dangerouslySetInnerHTML={{ __html: code }}
 			/>
 		</div>
 	)
