@@ -21,7 +21,7 @@ export default function Synaxarion() {
     const fetchCalendarData = async () => {
       try {
         const response = await fetch(
-          "https://orthocal.info/api/gregorian/",
+          "https://orthocal.info/api/greek/gregorian/",
           {
             next: { revalidate: 3600 },
             cache: "no-store"
