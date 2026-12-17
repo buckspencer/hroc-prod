@@ -23,7 +23,7 @@ export default async function processMetadata(
 		? siteTitle
 		: cleanText(metaTitle) || cleanText((page as Sanity.Page).title) || ''
 	const description =
-		cleanText(metaDescription) || cleanText(site?.description) || DEFAULT_DESCRIPTION
+		cleanText(metaDescription) || cleanText((site as { description?: string } | null)?.description) || DEFAULT_DESCRIPTION
 
 	return {
 		metadataBase: new URL(BASE_URL),
