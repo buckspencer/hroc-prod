@@ -1,5 +1,5 @@
 'use client';
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import BibleSearch from './BibleSearch'; 
 import Synaxarion from './Synaxarion';
 import LiturgicalReadings from './LiturgicalReadings';
@@ -19,13 +19,46 @@ export default function DailyPassage() {
   const [showSynaxarion, setShowSynaxarion] = useState(false);
   const [showLiturgicalReadings, setShowLiturgicalReadings] = useState(true);
 
+  const localToday = () => {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(
+      d.getDate()
+    ).padStart(2, '0')}`;
+  };
 
-  const today = new Date().toLocaleDateString('en-US', {
-    weekday: 'long',
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-  });
+  const [date, setDate] = useState(localToday);
+
+  useEffect(() => {
+    const fromUrl = new URLSearchParams(window.location.search).get('date');
+    if (fromUrl && /^\d{4}-\d{2}-\d{2}$/.test(fromUrl)) setDate(fromUrl);
+  }, []);
+
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (date === localToday()) url.searchParams.delete('date');
+    else url.searchParams.set('date', date);
+    window.history.replaceState({}, '', url.toString());
+  }, [date]);
+
+  const shiftDate = (days: number) => {
+    const [year, month, day] = date.split('-').map(Number);
+    const d = new Date(Date.UTC(year, month - 1, day + days));
+    setDate(
+      `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(
+        d.getUTCDate()
+      ).padStart(2, '0')}`
+    );
+  };
+
+  const prettyDate = (() => {
+    const [year, month, day] = date.split('-').map(Number);
+    return new Date(year, month - 1, day).toLocaleDateString('en-US', {
+      weekday: 'long',
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+    });
+  })();
 
   const toggleBibleSearch = () => {
     setShowBibleSearch((prev) => !prev);
@@ -61,11 +94,36 @@ export default function DailyPassage() {
             onClick={toggleLiturgicalReadings} 
             className="my-8 text-2xl leading-8 text-slate-700 cursor-pointer"
           >
-            - Today's Liturgical Reading -
-            <sub className="block text-base text-gray-500 mt-1">{today}</sub>
+            - Liturgical Reading -
+            <sub className="block text-base text-gray-500 mt-1">{prettyDate}</sub>
           </p>
+
+          <div className="flex items-center justify-center gap-4 sm:gap-8 mb-8">
+            <button
+              type="button"
+              onClick={() => shiftDate(-1)}
+              className="px-3 py-2 text-sm font-semibold text-red-900/80 hover:text-red-700 rounded border border-red-900/20"
+            >
+              &larr; Previous Day
+            </button>
+            <button
+              type="button"
+              onClick={() => setDate(localToday())}
+              className="px-3 py-2 text-sm font-semibold text-slate-700 hover:text-red-700"
+            >
+              Today
+            </button>
+            <button
+              type="button"
+              onClick={() => shiftDate(1)}
+              className="px-3 py-2 text-sm font-semibold text-red-900/80 hover:text-red-700 rounded border border-red-900/20"
+            >
+              Next Day &rarr;
+            </button>
+          </div>
+
           {showLiturgicalReadings && (
-            <LiturgicalReadings />
+            <LiturgicalReadings date={date} />
           )}
 
           <p 
@@ -78,7 +136,7 @@ export default function DailyPassage() {
           {/* Conditionally render the Synaxarion section */}
           {showSynaxarion && (
             <div className="my-8 text-center">
-              <Synaxarion />
+              <Synaxarion date={date} />
             </div>
           )}
         </div>
