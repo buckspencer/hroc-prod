@@ -30,7 +30,7 @@ export default function Hero({
 		<section
 			className={cn(
 				hasImage &&
-					'top-0 grid bg-ink text-canvas *:col-span-full *:row-span-full relative',
+					'top-0 grid bg-ink text-canvas *:col-span-full *:row-span-full relative overflow-hidden',
 			)}
 		>
 			{bgImage && (
@@ -51,7 +51,7 @@ export default function Hero({
 				<div className="section flex w-full flex-col">
 					<div
 						className={cn(
-							'richtext relative max-w-xl [&_:is(h1,h2)]:text-balance',
+							'richtext relative max-w-xl break-words [&_:is(h1,h2)]:text-balance max-md:px-4',
 							bgImage?.asset && 'text-shadow',
 							{
 								'mb-8 mt-10': stegaClean(alignItems) === 'start',
